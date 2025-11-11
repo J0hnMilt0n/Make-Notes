@@ -26,7 +26,7 @@ def signup(user: UserCreate, db: Session = Depends(get_db)):
             detail="Email already registered"
         )
     
-    # Create new user
+    # Create new user (password truncation handled in get_password_hash)
     hashed_password = get_password_hash(user.password)
     new_user = User(
         user_name=user.user_name,
@@ -41,7 +41,7 @@ def signup(user: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=Token)
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    # Authenticate user
+    # Authenticate user (password truncation handled in verify_password)
     user = get_user_by_email(db, email=form_data.username)
     if not user or not verify_password(form_data.password, user.password):
         raise HTTPException(

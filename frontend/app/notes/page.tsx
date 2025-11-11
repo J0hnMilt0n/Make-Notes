@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Header from "@/components/Header";
 import Modal from "@/components/Modal";
 import NoteCard from "@/components/NoteCard";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import { RootState } from "@/store/store";
 import {
   setNotes,
@@ -31,6 +32,8 @@ export default function NotesPage() {
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [noteToDelete, setNoteToDelete] = useState<string | null>(null);
   const [currentNote, setCurrentNote] = useState<Note | null>(null);
   const [formData, setFormData] = useState({
     note_title: "",
@@ -103,15 +106,29 @@ export default function NotesPage() {
     }
   };
 
-  const handleDeleteNote = async (noteId: string) => {
-    if (!confirm("Are you sure you want to delete this note?")) return;
+  const handleDeleteNote = (noteId: string) => {
+    setNoteToDelete(noteId);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!noteToDelete) return;
 
     try {
-      await notesService.deleteNote(noteId);
-      dispatch(deleteNote(noteId));
+      await notesService.deleteNote(noteToDelete);
+      dispatch(deleteNote(noteToDelete));
+      setIsDeleteDialogOpen(false);
+      setIsEditModalOpen(false);
+      setNoteToDelete(null);
+      setCurrentNote(null);
     } catch (error: any) {
       alert(error.response?.data?.detail || "Failed to delete note");
     }
+  };
+
+  const cancelDelete = () => {
+    setIsDeleteDialogOpen(false);
+    setNoteToDelete(null);
   };
 
   const openEditModal = (note: Note) => {
@@ -314,6 +331,15 @@ export default function NotesPage() {
             </div>
           </form>
         </Modal>
+
+        {/* Delete Confirmation Dialog */}
+        <ConfirmDialog
+          isOpen={isDeleteDialogOpen}
+          title="Delete Note"
+          message="Are you sure you want to delete this note? This action cannot be undone."
+          onConfirm={confirmDelete}
+          onCancel={cancelDelete}
+        />
       </main>
     </div>
   );
