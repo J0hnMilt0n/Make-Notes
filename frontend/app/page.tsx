@@ -1,5 +1,5 @@
-import Header from '@/components/Header';
-import Link from 'next/link';
+import Header from "@/components/Header";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -11,7 +11,8 @@ export default function Home() {
             Welcome to Keep Notes
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            A beautiful and minimalist note-taking application to organize your thoughts.
+            A beautiful and minimalist note-taking application to organize your
+            thoughts.
           </p>
           <div className="flex gap-4 justify-center">
             <Link
@@ -28,24 +29,35 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-16 bg-white rounded-2xl shadow-lg p-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4">About Keep Notes</h2>
+            <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+              About Keep Notes
+            </h2>
             <p className="text-gray-600 leading-relaxed">
-              Keep Notes is a simple yet powerful note-taking application built with modern web technologies. 
-              Create, edit, and organize your notes with ease. Our beautiful pastel-themed interface makes 
+              Keep Notes is a simple yet powerful note-taking application built
+              with modern web technologies. Create, edit, and organize your
+              notes with ease. Our beautiful pastel-themed interface makes
               note-taking a delightful experience.
             </p>
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 bg-[#F9F4E6] rounded-xl">
-                <h3 className="font-semibold text-gray-800 mb-2">✨ Beautiful UI</h3>
-                <p className="text-sm text-gray-600">Soft pastel colors and smooth animations</p>
+                <h3 className="font-semibold text-gray-800 mb-2">
+                  ✨ Beautiful UI
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Soft pastel colors and smooth animations
+                </p>
               </div>
               <div className="p-4 bg-[#F9F4E6] rounded-xl">
                 <h3 className="font-semibold text-gray-800 mb-2">🔒 Secure</h3>
-                <p className="text-sm text-gray-600">JWT authentication keeps your notes safe</p>
+                <p className="text-sm text-gray-600">
+                  JWT authentication keeps your notes safe
+                </p>
               </div>
               <div className="p-4 bg-[#F9F4E6] rounded-xl">
                 <h3 className="font-semibold text-gray-800 mb-2">⚡ Fast</h3>
-                <p className="text-sm text-gray-600">Built with Next.js and FastAPI</p>
+                <p className="text-sm text-gray-600">
+                  Built with Next.js and FastAPI
+                </p>
               </div>
             </div>
           </div>

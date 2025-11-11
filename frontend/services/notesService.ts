@@ -1,5 +1,5 @@
-import api from '@/lib/api';
-import { Note } from '@/store/slices/notesSlice';
+import api from "@/lib/api";
+import { Note } from "@/store/slices/notesSlice";
 
 export interface CreateNoteData {
   note_title: string;
@@ -13,12 +13,12 @@ export interface UpdateNoteData {
 
 export const notesService = {
   getNotes: async (): Promise<Note[]> => {
-    const response = await api.get('/notes');
+    const response = await api.get("/notes");
     return response.data;
   },
 
   createNote: async (data: CreateNoteData): Promise<Note> => {
-    const response = await api.post('/notes', data);
+    const response = await api.post("/notes", data);
     return response.data;
   },
 

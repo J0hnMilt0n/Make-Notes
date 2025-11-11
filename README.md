@@ -15,6 +15,7 @@ A beautiful and minimalist note-taking application built with Next.js (frontend)
 ## 🛠️ Technology Stack
 
 ### Frontend
+
 - **Framework**: Next.js 15 (App Router)
 - **Language**: TypeScript
 - **State Management**: Redux Toolkit
@@ -24,6 +25,7 @@ A beautiful and minimalist note-taking application built with Next.js (frontend)
 - **Font**: Quicksand (Google Fonts)
 
 ### Backend
+
 - **Framework**: FastAPI (Python)
 - **Database**: MySQL 8.0
 - **ORM**: SQLAlchemy
@@ -32,6 +34,7 @@ A beautiful and minimalist note-taking application built with Next.js (frontend)
 - **Database Driver**: PyMySQL
 
 ### DevOps
+
 - **Containerization**: Docker & Docker Compose
 - **Version Control**: Git
 
@@ -54,12 +57,14 @@ cd CRUD
 The project includes default environment files for development:
 
 **Backend** (`backend/.env`):
+
 ```env
 DATABASE_URL=mysql+pymysql://root:password@db:3306/keepnotes
 SECRET_KEY=keep-notes-secret-key-change-this-in-production-must-be-at-least-32-characters-long
 ```
 
 **Frontend** (`frontend/.env.local`):
+
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
@@ -75,6 +80,7 @@ docker-compose up --build
 ```
 
 This will start:
+
 - **MySQL Database** on port 3306
 - **FastAPI Backend** on port 8000
 - **Next.js Frontend** on port 3000
@@ -164,6 +170,7 @@ CRUD/
 ## 🗄️ Database Schema
 
 ### Users Table
+
 ```sql
 users (
   user_id VARCHAR(36) PRIMARY KEY,
@@ -176,6 +183,7 @@ users (
 ```
 
 ### Notes Table
+
 ```sql
 notes (
   note_id VARCHAR(36) PRIMARY KEY,
@@ -190,11 +198,13 @@ notes (
 ## 🎯 API Endpoints
 
 ### Authentication
+
 - `POST /auth/signup` - Register new user
 - `POST /auth/login` - Login user (returns JWT token)
 - `GET /auth/me` - Get current user info
 
 ### Notes
+
 - `GET /notes` - Get all notes for current user
 - `POST /notes` - Create a new note
 - `GET /notes/{note_id}` - Get specific note
@@ -206,41 +216,48 @@ All notes endpoints require JWT authentication.
 ## 🎨 Design Decisions
 
 ### 1. **Next.js App Router**
-   - Chosen for its modern approach to React development
-   - Server-side rendering capabilities for better SEO
-   - Built-in routing and layouts
+
+- Chosen for its modern approach to React development
+- Server-side rendering capabilities for better SEO
+- Built-in routing and layouts
 
 ### 2. **Redux Toolkit**
-   - Simplifies Redux setup with less boilerplate
-   - Built-in best practices
-   - Excellent TypeScript support
+
+- Simplifies Redux setup with less boilerplate
+- Built-in best practices
+- Excellent TypeScript support
 
 ### 3. **FastAPI**
-   - High performance (async support)
-   - Automatic API documentation (OpenAPI/Swagger)
-   - Excellent type checking with Pydantic
-   - Built-in validation
+
+- High performance (async support)
+- Automatic API documentation (OpenAPI/Swagger)
+- Excellent type checking with Pydantic
+- Built-in validation
 
 ### 4. **MySQL Database**
-   - Reliable and widely-supported relational database
-   - ACID compliance for data integrity
-   - Excellent for structured data like users and notes
+
+- Reliable and widely-supported relational database
+- ACID compliance for data integrity
+- Excellent for structured data like users and notes
 
 ### 5. **JWT Authentication**
-   - Stateless authentication
-   - Scalable (no server-side session storage)
-   - Secure with proper secret key management
+
+- Stateless authentication
+- Scalable (no server-side session storage)
+- Secure with proper secret key management
 
 ### 6. **Docker Compose**
-   - Consistent development environment
-   - Easy multi-service orchestration
-   - Simplified deployment process
+
+- Consistent development environment
+- Easy multi-service orchestration
+- Simplified deployment process
 
 ### 7. **Hand-Crafted UI Components**
-   - Full control over styling and behavior
-   - No unnecessary dependencies
-   - Tailwind CSS for utility-first styling
-   - Custom animations with Framer Motion
+
+- Full control over styling and behavior
+- No unnecessary dependencies
+- Tailwind CSS for utility-first styling
+- Custom animations with Framer Motion
 
 ## 🔒 Security Considerations
 
@@ -254,6 +271,7 @@ All notes endpoints require JWT authentication.
 ## 🧪 Development Commands
 
 ### Frontend (without Docker)
+
 ```bash
 cd frontend
 npm install
@@ -263,6 +281,7 @@ npm run start      # Start production server
 ```
 
 ### Backend (without Docker)
+
 ```bash
 cd backend
 python -m venv venv
@@ -273,6 +292,7 @@ uvicorn app.main:app --reload
 ```
 
 ### Docker Commands
+
 ```bash
 # Build and start all services
 docker-compose up --build
@@ -294,16 +314,19 @@ docker-compose up backend
 ## 🐛 Troubleshooting
 
 ### Database Connection Issues
+
 - Ensure MySQL container is healthy: `docker-compose ps`
 - Check database logs: `docker-compose logs db`
 - Verify DATABASE_URL in backend/.env
 
 ### Frontend Can't Connect to Backend
+
 - Verify NEXT_PUBLIC_API_URL in frontend/.env.local
 - Check backend is running: http://localhost:8000/health
 - Clear browser cache and cookies
 
 ### Port Already in Use
+
 - Change ports in docker-compose.yml
 - Stop conflicting services
 - On Windows: `netstat -ano | findstr :3000`
@@ -311,6 +334,7 @@ docker-compose up backend
 ## 📝 Code Quality & Optimization
 
 ### Frontend Optimizations
+
 - **Code Splitting**: Next.js automatic code splitting
 - **Lazy Loading**: Components loaded on demand
 - **Image Optimization**: Next.js Image component
@@ -318,6 +342,7 @@ docker-compose up backend
 - **Memoization**: React hooks (useMemo, useCallback) where needed
 
 ### Backend Optimizations
+
 - **Database Indexing**: Indexes on email and foreign keys
 - **Connection Pooling**: SQLAlchemy connection pool
 - **Async Support**: FastAPI async endpoints
@@ -326,10 +351,12 @@ docker-compose up backend
 ## 📊 Performance Testing
 
 Performance testing can be done using:
+
 - **Frontend**: Lighthouse, Web Vitals
 - **Backend**: Apache Bench, Locust, or wrk
 
 Example backend performance test:
+
 ```bash
 # Install Apache Bench
 # Test login endpoint
@@ -358,6 +385,7 @@ Created as a demonstration of modern full-stack development practices.
 ## 📞 Support
 
 For issues or questions, please check:
+
 1. This README
 2. API documentation at http://localhost:8000/docs
 3. Docker logs: `docker-compose logs`

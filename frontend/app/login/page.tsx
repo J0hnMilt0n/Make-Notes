@@ -1,36 +1,43 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useDispatch } from 'react-redux';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import Header from '@/components/Header';
-import { authService } from '@/services/authService';
-import { loginStart, loginSuccess, loginFailure } from '@/store/slices/authSlice';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import Header from "@/components/Header";
+import { authService } from "@/services/authService";
+import {
+  loginStart,
+  loginSuccess,
+  loginFailure,
+} from "@/store/slices/authSlice";
 
 export default function LoginPage() {
   const router = useRouter();
   const dispatch = useDispatch();
   const [formData, setFormData] = useState({
-    user_email: '',
-    password: '',
+    user_email: "",
+    password: "",
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
     dispatch(loginStart());
 
     try {
       const response = await authService.login(formData);
-      dispatch(loginSuccess({ user: response.user, token: response.access_token }));
-      router.push('/notes');
+      dispatch(
+        loginSuccess({ user: response.user, token: response.access_token })
+      );
+      router.push("/notes");
     } catch (err: any) {
-      const errorMsg = err.response?.data?.detail || 'Login failed. Please try again.';
+      const errorMsg =
+        err.response?.data?.detail || "Login failed. Please try again.";
       setError(errorMsg);
       dispatch(loginFailure(errorMsg));
     } finally {
@@ -57,7 +64,10 @@ export default function LoginPage() {
               </div>
             )}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Email
               </label>
               <input
@@ -65,13 +75,18 @@ export default function LoginPage() {
                 type="email"
                 required
                 value={formData.user_email}
-                onChange={(e) => setFormData({ ...formData, user_email: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, user_email: e.target.value })
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A9D6D2] focus:border-transparent outline-none transition"
                 placeholder="your@email.com"
               />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Password
               </label>
               <input
@@ -79,7 +94,9 @@ export default function LoginPage() {
                 type="password"
                 required
                 value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A9D6D2] focus:border-transparent outline-none transition"
                 placeholder="••••••••"
               />
@@ -90,7 +107,7 @@ export default function LoginPage() {
                 disabled={loading}
                 className="flex-1 bg-[#A6E3A1] text-gray-800 py-2 rounded-lg hover:bg-[#95d990] transition font-semibold shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? 'Logging in...' : 'Login'}
+                {loading ? "Logging in..." : "Login"}
               </button>
               <Link
                 href="/signup"

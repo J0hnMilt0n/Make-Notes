@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface Note {
   note_id: string;
@@ -21,7 +21,7 @@ const initialState: NotesState = {
 };
 
 const notesSlice = createSlice({
-  name: 'notes',
+  name: "notes",
   initialState,
   reducers: {
     setLoading: (state, action: PayloadAction<boolean>) => {
@@ -36,13 +36,17 @@ const notesSlice = createSlice({
       state.notes.unshift(action.payload);
     },
     updateNote: (state, action: PayloadAction<Note>) => {
-      const index = state.notes.findIndex(note => note.note_id === action.payload.note_id);
+      const index = state.notes.findIndex(
+        (note) => note.note_id === action.payload.note_id
+      );
       if (index !== -1) {
         state.notes[index] = action.payload;
       }
     },
     deleteNote: (state, action: PayloadAction<string>) => {
-      state.notes = state.notes.filter(note => note.note_id !== action.payload);
+      state.notes = state.notes.filter(
+        (note) => note.note_id !== action.payload
+      );
     },
     setError: (state, action: PayloadAction<string>) => {
       state.error = action.payload;
@@ -51,5 +55,12 @@ const notesSlice = createSlice({
   },
 });
 
-export const { setLoading, setNotes, addNote, updateNote, deleteNote, setError } = notesSlice.actions;
+export const {
+  setLoading,
+  setNotes,
+  addNote,
+  updateNote,
+  deleteNote,
+  setError,
+} = notesSlice.actions;
 export default notesSlice.reducer;

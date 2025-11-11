@@ -3,6 +3,7 @@
 Complete API reference for the Keep Notes application.
 
 ## Base URL
+
 ```
 http://localhost:8000
 ```
@@ -10,6 +11,7 @@ http://localhost:8000
 ## Authentication
 
 All note endpoints require a Bearer token in the Authorization header:
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
@@ -21,9 +23,11 @@ Authorization: Bearer <your-jwt-token>
 ### 1. Health Check
 
 #### GET `/`
+
 Root endpoint - API information
 
 **Response**
+
 ```json
 {
   "message": "Keep Notes API",
@@ -32,9 +36,11 @@ Root endpoint - API information
 ```
 
 #### GET `/health`
+
 Health check endpoint
 
 **Response**
+
 ```json
 {
   "status": "healthy"
@@ -46,9 +52,11 @@ Health check endpoint
 ### 2. Authentication
 
 #### POST `/auth/signup`
+
 Register a new user
 
 **Request Body**
+
 ```json
 {
   "user_name": "John Doe",
@@ -58,6 +66,7 @@ Register a new user
 ```
 
 **Response** (201 Created)
+
 ```json
 {
   "user_id": "123e4567-e89b-12d3-a456-426614174000",
@@ -69,21 +78,25 @@ Register a new user
 ```
 
 **Error Responses**
+
 - `400 Bad Request`: Email already registered
 - `422 Unprocessable Entity`: Invalid input data
 
 ---
 
 #### POST `/auth/login`
+
 Authenticate user and receive JWT token
 
 **Request Body** (form-data)
+
 ```
 username: john@example.com
 password: securepassword123
 ```
 
 **Response** (200 OK)
+
 ```json
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -99,20 +112,24 @@ password: securepassword123
 ```
 
 **Error Responses**
+
 - `401 Unauthorized`: Incorrect email or password
 - `422 Unprocessable Entity`: Invalid input data
 
 ---
 
 #### GET `/auth/me`
+
 Get current authenticated user information
 
 **Headers**
+
 ```
 Authorization: Bearer <token>
 ```
 
 **Response** (200 OK)
+
 ```json
 {
   "user_id": "123e4567-e89b-12d3-a456-426614174000",
@@ -124,6 +141,7 @@ Authorization: Bearer <token>
 ```
 
 **Error Responses**
+
 - `401 Unauthorized`: Invalid or missing token
 
 ---
@@ -131,14 +149,17 @@ Authorization: Bearer <token>
 ### 3. Notes
 
 #### GET `/notes`
+
 Get all notes for the authenticated user
 
 **Headers**
+
 ```
 Authorization: Bearer <token>
 ```
 
 **Response** (200 OK)
+
 ```json
 [
   {
@@ -159,24 +180,29 @@ Authorization: Bearer <token>
 ```
 
 **Notes**:
+
 - Notes are ordered by `last_update` descending (most recent first)
 - Empty array if user has no notes
 
 **Error Responses**
+
 - `401 Unauthorized`: Invalid or missing token
 
 ---
 
 #### POST `/notes`
+
 Create a new note
 
 **Headers**
+
 ```
 Authorization: Bearer <token>
 Content-Type: application/json
 ```
 
 **Request Body**
+
 ```json
 {
   "note_title": "My New Note",
@@ -185,6 +211,7 @@ Content-Type: application/json
 ```
 
 **Response** (201 Created)
+
 ```json
 {
   "note_id": "789e0123-e89b-12d3-a456-426614174003",
@@ -196,23 +223,28 @@ Content-Type: application/json
 ```
 
 **Error Responses**
+
 - `401 Unauthorized`: Invalid or missing token
 - `422 Unprocessable Entity`: Invalid input data (missing title or content)
 
 ---
 
 #### GET `/notes/{note_id}`
+
 Get a specific note by ID
 
 **Headers**
+
 ```
 Authorization: Bearer <token>
 ```
 
 **URL Parameters**
+
 - `note_id`: UUID of the note
 
 **Response** (200 OK)
+
 ```json
 {
   "note_id": "789e0123-e89b-12d3-a456-426614174003",
@@ -224,24 +256,29 @@ Authorization: Bearer <token>
 ```
 
 **Error Responses**
+
 - `401 Unauthorized`: Invalid or missing token
 - `404 Not Found`: Note not found or doesn't belong to user
 
 ---
 
 #### PUT `/notes/{note_id}`
+
 Update an existing note
 
 **Headers**
+
 ```
 Authorization: Bearer <token>
 Content-Type: application/json
 ```
 
 **URL Parameters**
+
 - `note_id`: UUID of the note
 
 **Request Body**
+
 ```json
 {
   "note_title": "Updated Title",
@@ -250,11 +287,13 @@ Content-Type: application/json
 ```
 
 **Notes**:
+
 - Both fields are optional
 - Only provided fields will be updated
 - `last_update` is automatically updated
 
 **Response** (200 OK)
+
 ```json
 {
   "note_id": "789e0123-e89b-12d3-a456-426614174003",
@@ -266,6 +305,7 @@ Content-Type: application/json
 ```
 
 **Error Responses**
+
 - `401 Unauthorized`: Invalid or missing token
 - `404 Not Found`: Note not found or doesn't belong to user
 - `422 Unprocessable Entity`: Invalid input data
@@ -273,22 +313,27 @@ Content-Type: application/json
 ---
 
 #### DELETE `/notes/{note_id}`
+
 Delete a note
 
 **Headers**
+
 ```
 Authorization: Bearer <token>
 ```
 
 **URL Parameters**
+
 - `note_id`: UUID of the note
 
 **Response** (204 No Content)
+
 ```
 (empty response body)
 ```
 
 **Error Responses**
+
 - `401 Unauthorized`: Invalid or missing token
 - `404 Not Found`: Note not found or doesn't belong to user
 
@@ -322,6 +367,7 @@ FastAPI provides interactive API documentation:
 - **ReDoc**: http://localhost:8000/redoc
 
 These interfaces allow you to:
+
 - Explore all endpoints
 - Try out API calls
 - See request/response schemas
@@ -334,6 +380,7 @@ These interfaces allow you to:
 ### Using cURL
 
 #### Register User
+
 ```bash
 curl -X POST http://localhost:8000/auth/signup \
   -H "Content-Type: application/json" \
@@ -345,6 +392,7 @@ curl -X POST http://localhost:8000/auth/signup \
 ```
 
 #### Login
+
 ```bash
 curl -X POST http://localhost:8000/auth/login \
   -F "username=john@example.com" \
@@ -352,6 +400,7 @@ curl -X POST http://localhost:8000/auth/login \
 ```
 
 #### Create Note (with token)
+
 ```bash
 curl -X POST http://localhost:8000/notes \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
@@ -363,6 +412,7 @@ curl -X POST http://localhost:8000/notes \
 ```
 
 #### Get All Notes
+
 ```bash
 curl -X GET http://localhost:8000/notes \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
@@ -371,33 +421,34 @@ curl -X GET http://localhost:8000/notes \
 ### Using JavaScript (Axios)
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: "http://localhost:8000",
 });
 
 // Login
-const loginResponse = await api.post('/auth/login', 
+const loginResponse = await api.post(
+  "/auth/login",
   new URLSearchParams({
-    username: 'john@example.com',
-    password: 'securepass123'
+    username: "john@example.com",
+    password: "securepass123",
   })
 );
 
 const token = loginResponse.data.access_token;
 
 // Set token for future requests
-api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
 // Create note
-const note = await api.post('/notes', {
-  note_title: 'My Note',
-  note_content: 'Note content'
+const note = await api.post("/notes", {
+  note_title: "My Note",
+  note_content: "Note content",
 });
 
 // Get all notes
-const notes = await api.get('/notes');
+const notes = await api.get("/notes");
 ```
 
 ### Using Python
@@ -423,7 +474,7 @@ token = response.json()["access_token"]
 
 # Create note
 headers = {"Authorization": f"Bearer {token}"}
-response = requests.post(f"{BASE_URL}/notes", 
+response = requests.post(f"{BASE_URL}/notes",
     headers=headers,
     json={
         "note_title": "My Note",
@@ -441,6 +492,7 @@ notes = response.json()
 ## Rate Limiting
 
 Currently, there is no rate limiting implemented. For production, consider adding:
+
 - Rate limiting middleware
 - Request throttling
 - IP-based restrictions
@@ -460,6 +512,7 @@ Currently, there is no rate limiting implemented. For production, consider addin
 ## Changelog
 
 ### v1.0.0 (Initial Release)
+
 - User registration and authentication
 - CRUD operations for notes
 - JWT-based security

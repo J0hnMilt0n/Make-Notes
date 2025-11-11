@@ -1,4 +1,4 @@
-import api from '@/lib/api';
+import api from "@/lib/api";
 
 export interface LoginCredentials {
   user_email: string;
@@ -14,24 +14,24 @@ export interface SignupData {
 export const authService = {
   login: async (credentials: LoginCredentials) => {
     const formData = new FormData();
-    formData.append('username', credentials.user_email);
-    formData.append('password', credentials.password);
-    
-    const response = await api.post('/auth/login', formData, {
+    formData.append("username", credentials.user_email);
+    formData.append("password", credentials.password);
+
+    const response = await api.post("/auth/login", formData, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        "Content-Type": "multipart/form-data",
       },
     });
     return response.data;
   },
 
   signup: async (data: SignupData) => {
-    const response = await api.post('/auth/signup', data);
+    const response = await api.post("/auth/signup", data);
     return response.data;
   },
 
   getCurrentUser: async () => {
-    const response = await api.get('/auth/me');
+    const response = await api.get("/auth/me");
     return response.data;
   },
 };

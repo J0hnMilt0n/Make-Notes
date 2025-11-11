@@ -99,6 +99,7 @@ git commit -m "docs: add git commit guide"
 We follow the Conventional Commits specification:
 
 ### Format
+
 ```
 <type>(<scope>): <subject>
 
@@ -108,6 +109,7 @@ We follow the Conventional Commits specification:
 ```
 
 ### Types
+
 - **feat**: A new feature
 - **fix**: A bug fix
 - **docs**: Documentation changes
@@ -217,42 +219,50 @@ As per assignment requirements, commit at least every 2-3 hours of work:
 ## Example Timeline
 
 **Hour 0-2**: Project Setup
+
 - Initial commit
 - Frontend setup
 - Backend setup
 
 **Hour 3-5**: Database & Models
+
 - Database configuration
 - User model
 - Note model
 - Schemas
 
 **Hour 6-8**: Authentication
+
 - JWT implementation
 - Auth endpoints
 - Frontend auth services
 
 **Hour 9-11**: UI Components
+
 - Header component
 - Modal component
 - Note card component
 
 **Hour 12-14**: Pages
+
 - Login page
 - Signup page
 - Notes dashboard
 
 **Hour 15-17**: Integration
+
 - Connect frontend to backend
 - Test CRUD operations
 - Bug fixes
 
 **Hour 18-20**: Docker & Deployment
+
 - Dockerfiles
 - Docker Compose
 - Testing
 
 **Hour 21-22**: Documentation
+
 - README
 - Design decisions
 - Final testing

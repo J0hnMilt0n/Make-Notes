@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { Note } from '@/store/slices/notesSlice';
+import { motion } from "framer-motion";
+import { Note } from "@/store/slices/notesSlice";
 
 interface NoteCardProps {
   note: Note;
@@ -12,12 +12,12 @@ interface NoteCardProps {
 export default function NoteCard({ note, onEdit, onDelete }: NoteCardProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+    return date.toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
